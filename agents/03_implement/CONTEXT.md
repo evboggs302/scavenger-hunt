@@ -2,8 +2,8 @@
 
 ## Inputs
 
-- `agents/01_define/outputs/<slug>/brief.md` (approved, and every open question on it has a response per `agents/_shared/stage-gates.md`)
-- `agents/02_design/outputs/<slug>/contract.md` and `test-plan.md` (approved, and every open question on them has a response; if `<slug>` is omitted and multiple designs exist, list them and ask which to advance)
+- `agents/01_define/outputs/<slug>/brief.md` (`Status: approved`, and every open question on it has a response per `agents/_shared/stage-gates.md`)
+- `agents/02_design/outputs/<slug>/contract.md` and `test-plan.md` (`Status: approved` on both files, and every open question on them has a response; if `<slug>` is omitted and multiple designs exist, list them and ask which to advance)
 - Shared rules: `typescript.md`, `graphql.md`, `twilio.md`, `testing.md`, `mcp.md`, `stage-gates.md`
 - Product trees: `client/`, `server/` (see `code-map.md`)
 
@@ -42,10 +42,10 @@ If inbound SMS/MMS, signature verification, or `/twilio/sms` changes: follow `ag
 - Code + tests in `client/` and/or `server/` (the product)
 - Write under `agents/03_implement/outputs/<slug>/` (gitignored, local only — create the folder if needed, matching the `<slug>` from `02_design`):
 
-| File            | Purpose                                                                                                              |
-| --------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `change-log.md` | Short bullet list of what landed (paths + behavior), plus open questions with responses                              |
-| `deviations.md` | Only if implementation differs from contract — why. When the file exists, it includes open questions with responses. |
+| File            | Purpose                                                                                                                                                        |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `change-log.md` | Short bullet list of what landed (paths + behavior), `Status: draft` until the human approves, plus open questions with responses                              |
+| `deviations.md` | Only if implementation differs from contract — why. `Status: draft` until the human approves. When the file exists, it includes open questions with responses. |
 
 Do **not** commit stage `outputs/`. Do **not** put briefs or contracts into product trees.
 
@@ -76,10 +76,10 @@ cd ../server && yarn test
 1. Finish smoke commands and write `change-log.md` (+ `deviations.md` if needed).
 2. Present the diff summary and `change-log.md` to the human.
 3. Walk the checklist.
-4. Confirm every open question for this slug has a response (`agents/_shared/stage-gates.md`), including questions already recorded on the brief, contract, and test plan. A missing response fails the gate. **proceed** applies after those responses are already written.
-5. **Stop.** Do not open `04_verify` until the human says **proceed**.
+4. Confirm every open question for this slug has a response (`agents/_shared/stage-gates.md`), including questions already recorded on the brief, contract, and test plan. A missing response fails the gate. **proceed** or **approved** records `Status: approved` on `change-log.md`, and on `deviations.md` when that file exists, only after those responses are already written. That write does not open the next stage.
+5. **Stop.** Do not open `04_verify`. The human starts verify with `/sdlc-verify` only after the implement artifacts say `Status: approved`.
 
-Pass → `agents/04_verify/`. Fail → fix in this stage.
+Pass → the implement artifacts are `Status: approved`, then the human starts `agents/04_verify/`. Fail → fix in this stage and leave `Status: draft`.
 
 ## Shared refs
 
