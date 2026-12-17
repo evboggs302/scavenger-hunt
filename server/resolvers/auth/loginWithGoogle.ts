@@ -99,21 +99,10 @@ export const loginWithGoogle: MutationResolvers["loginWithGoogle"] = async (
   );
 
   if (emailOwner) {
-    if (emailOwner.google_sub && emailOwner.google_sub !== profile.sub) {
-      return AuthenticationError({
-        message: GOOGLE_SIGN_IN_FAILED,
-        location,
-      });
-    }
-
-    if (!emailOwner.google_sub) {
-      await UserModel.updateOne(
-        { _id: emailOwner._id },
-        { $set: { google_sub: profile.sub } }
-      ).exec();
-    }
-
-    return openSession(emailOwner);
+    return AuthenticationError({
+      message: GOOGLE_SIGN_IN_FAILED,
+      location,
+    });
   }
 
   const user_name = await chooseUserName(profile.sub);

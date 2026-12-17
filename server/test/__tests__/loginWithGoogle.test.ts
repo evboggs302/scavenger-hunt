@@ -284,7 +284,7 @@ describe("loginWithGoogle", { timeout: 20_000 }, () => {
     expect(store.users[0].email).toBe("ada+tag@gmail.com");
   });
 
-  it("signs into an existing email owner without a second user", async () => {
+  it("does not link or session an existing email owner", async () => {
     const password = "validpassword1";
     const hash = hashSync(password, 4);
     const id = new Types.ObjectId();
@@ -299,27 +299,18 @@ describe("loginWithGoogle", { timeout: 20_000 }, () => {
       account,
     });
 
-    const result = await runGoogle();
+    await expect(runGoogle()).rejects.toThrow("Google sign-in failed.");
 
-    expect(result._id).toBe(id.toString());
     expect(store.users).toHaveLength(1);
-    expect(store.users[0].google_sub).toBe("google-sub-1");
+    expect(store.users[0].google_sub).toBeUndefined();
     expect(store.users[0].user_name).toBe("existinguser");
     expect(store.users[0].hash).toBe(hash);
     expect(store.users[0].email).toBe("Ada@Gmail.com");
     expect(store.users[0].account).toBe(account);
-    expect(store.users[0].first_name).toBe("Ada");
-    expect(store.users[0].last_name).toBe("Lovelace");
-    expect(store.users[0]).not.toHaveProperty("google_email");
     expect(store.create).not.toHaveBeenCalled();
+    expect(store.updateOne).not.toHaveBeenCalled();
     expect(createCustomerVendorAccounts).not.toHaveBeenCalled();
-    expect(store.updateOne).toHaveBeenCalledWith(
-      { _id: id },
-      { $set: { google_sub: "google-sub-1" } }
-    );
-    expect(isLoginBlocked).not.toHaveBeenCalled();
-    expect(recordLoginFailure).not.toHaveBeenCalled();
-    expect(clearLoginAttempts).not.toHaveBeenCalled();
+    expect(setSessionCookie).not.toHaveBeenCalled();
 
     if (typeof loginUser !== "function") {
       throw new Error("loginUser is not a function");
@@ -332,31 +323,6 @@ describe("loginWithGoogle", { timeout: 20_000 }, () => {
     );
 
     expect(login?._id).toBe(id.toString());
-  });
-
-  it("creates an account when the linked user does not have one", async () => {
-    const id = new Types.ObjectId();
-    store.users.push({
-      _id: id,
-      email: "ada@gmail.com",
-      user_name: "existinguser",
-      hash: "stored-hash",
-      first_name: "Ada",
-      last_name: "Lovelace",
-    });
-
-    const result = await runGoogle();
-
-    expect(result._id).toBe(id.toString());
-    expect(store.users).toHaveLength(1);
-    expect(store.users[0].user_name).toBe("existinguser");
-    expect(store.users[0].hash).toBe("stored-hash");
-    expect(createCustomerVendorAccounts).toHaveBeenCalledWith({
-      fullName: "Ada Lovelace",
-      email: "ada@gmail.com",
-      userId: id.toString(),
-    });
-    expect(setSessionCookie).toHaveBeenCalledTimes(1);
   });
 
   it("reuses the same sub and does not insert another user", async () => {
