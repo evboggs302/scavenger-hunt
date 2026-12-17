@@ -29,7 +29,7 @@ Re-run this after any structural change to `AGENTS.md`, stage folders, slash ski
 
 - Stage `outputs/` are gitignored and local-only; create the folder when writing artifacts.
 - README remains the human install guide; agents should not treat it as the workflow router.
-- `yarn sdlc-status` reports each slug from whichever stage folder or git worktree holds its artifacts on that computer. SDLC slash skills run in the local checkout, not on a cloud agent (`agents/_shared/local-disk.md`). They do not enforce stage order. Human review checklists in each `CONTEXT.md` stay the gate.
+- `yarn sdlc-status` reports each slug from whichever stage folder or git worktree holds its artifacts on that computer. SDLC slash skills run in the local checkout, not on a cloud agent (`agents/_shared/local-disk.md`). The next stage starts only when the previous stage’s required artifacts say `Status: approved` (`agents/_shared/stage-gates.md`). Human review checklists in each `CONTEXT.md` stay the gate.
 - Shipping stays in `04_verify` (plus PR rules); there is no separate `05_ship` stage.
 
 ## What to avoid (kickoff + agents)
@@ -45,7 +45,11 @@ Re-run this after any structural change to `AGENTS.md`, stage folders, slash ski
 
 ## Addendum (2026-12-10) — open questions
 
-A stage proceeds only after the human says **proceed** and every open question for that slug has a response. A response shows the question was read and not ignored. The rule is `agents/_shared/stage-gates.md`. Each stage context, subagent, and the root router point at that file. The next stage reads earlier artifacts and stays put while any question still has no response.
+A stage is approved only after the human says **proceed** or **approved** and every open question for that slug has a response. A response shows the question was read and not ignored. The rule is `agents/_shared/stage-gates.md`. Each stage context, subagent, and the root router point at that file. The next stage reads earlier artifacts and stays put while any question still has no response.
+
+## Addendum (2026-12-17) — status is the gate
+
+**proceed** or **approved** writes `Status: approved` on the current stage’s required artifacts and does not open the next stage. Design, implement, and verify start only when the previous stage’s required artifacts already say `Status: approved`.
 
 ## Recommended first real run
 

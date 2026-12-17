@@ -49,7 +49,7 @@ Prod: UI + Storybook on Render. Local setup: root `README.md`.
 2. **Read then write.** Each `CONTEXT.md` lists inputs → work → outputs → how it is checked.
 3. **Write artifacts into that stage’s `outputs/<slug>/`** (gitignored, on the human's computer; one kebab-case `<slug>` per workstream so multiple defines/workstreams can coexist). Create the folder if missing. Run the SDLC slash skills in that local checkout (`agents/_shared/local-disk.md`). A cloud agent does not write those outputs. Product code lands only in `client/` and `server/` (or a new service approved in `02_design`). Never commit stage outputs or hand-edit `*/generated/`.
 4. **Advance only forward:** `01_define` → `02_design` → `03_implement` → `04_verify`. Never skip define/design to “just build.”
-5. **Gates are real.** When a stage’s checklist is done, stop, show the artifacts, and wait for an explicit human “proceed” before opening the next stage. Proceed only after every open question for that slug has a response (`agents/_shared/stage-gates.md`). A response shows the question was read and not ignored.
+5. **Gates are real.** When a stage’s checklist is done, stop and show the artifacts. When the human says **proceed** or **approved**, and every open question has a response, set that stage’s `Status: approved` (`agents/_shared/stage-gates.md`). Do not open the next stage in that step. The next stage starts only when the previous stage’s required artifacts say `Status: approved`.
 6. **Point at `_shared/`; do not duplicate it.** If a rule changes, edit `_shared/` once.
 7. **Keep root thin.** Update this file only when paths or stage names change.
 
