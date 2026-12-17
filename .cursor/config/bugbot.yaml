@@ -1,0 +1,17 @@
+version: 1
+
+triggers:
+  drafts: false
+  frequency: everyPush # everyPush | oncePerPr
+
+review:
+  effort: low # low | default | high | smart
+  smartPrompt: ""
+  incremental: true
+
+prSummary:
+  mode: comment
+  riskScore: true
+
+autofix:
+  mode: disabled # disabled | newBranch | existingBranch
