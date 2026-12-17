@@ -1,6 +1,7 @@
 import { Resolvers } from "@generated/graphql";
 import { registerUser } from "../registerUser";
 import { loginUser } from "../loginUser";
+import { loginWithGoogle } from "../loginWithGoogle";
 import { deleteUser } from "../deleteUser";
 import { logout } from "../logout";
 import { UserModel } from "@models/users";
@@ -9,6 +10,7 @@ const resolver: Resolvers = {
   Mutation: {
     registerUser,
     login: loginUser,
+    loginWithGoogle,
     deleteUser,
     logout,
   },

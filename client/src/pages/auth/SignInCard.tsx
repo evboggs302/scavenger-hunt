@@ -1,7 +1,10 @@
+import { useState } from "react";
 import { FormProvider, type SubmitHandler, useForm } from "react-hook-form";
 import { Button, Divider, Loader, Stack, Title } from "@mantine/core";
 import { GoogleIcon, FacebookIcon } from "@lib/components/Icons/CustomIcons";
+import { requestGoogleAuthorizationCode } from "@features/auth/google/requestGoogleAuthorizationCode";
 import { useLoginMutation } from "@features/auth/hooks/useLoginMutation";
+import { useLoginWithGoogleMutation } from "@features/auth/hooks/useLoginWithGoogleMutation";
 import {
   type LoginSchema,
   useLoginResolver,
@@ -15,8 +18,13 @@ type Inputs = LoginSchema & {
   onSubmitError?: string;
 };
 
+const GOOGLE_SIGN_IN_FAILED = "Google sign-in failed.";
+
 export const SignInCard = () => {
   const [loginMutation, { loading }] = useLoginMutation();
+  const [loginWithGoogle] = useLoginWithGoogleMutation();
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [googleError, setGoogleError] = useState<string>();
   const [resolver] = useLoginResolver();
 
   const methods = useForm<Inputs>({
@@ -55,6 +63,25 @@ export const SignInCard = () => {
     }
   };
 
+  const onGoogleSignIn = async () => {
+    setGoogleError(undefined);
+    if (!import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim()) {
+      setGoogleError(GOOGLE_SIGN_IN_FAILED);
+      return;
+    }
+
+    setGoogleLoading(true);
+    try {
+      const code = await requestGoogleAuthorizationCode();
+      if (!code) return;
+      await loginWithGoogle(code);
+    } catch {
+      setGoogleError(GOOGLE_SIGN_IN_FAILED);
+    } finally {
+      setGoogleLoading(false);
+    }
+  };
+
   return (
     <FormProvider {...methods}>
       <AuthCardContainer>
@@ -68,6 +95,7 @@ export const SignInCard = () => {
             Sign in
           </Title>
           {onSubmitError && <TryAgainAlert message={onSubmitError.message} />}
+          {googleError && <TryAgainAlert message={googleError} />}
           <Stack component="form" gap="sm" onSubmit={handleSubmit(onSubmit)}>
             <UsernameField />
             <PasswordField />
@@ -84,9 +112,13 @@ export const SignInCard = () => {
           <Divider label="or" />
           <Stack gap="sm">
             <Button
+              data-testid="login-google"
               fullWidth
               variant="outline"
-              onClick={() => alert("Sign in with Google")}
+              loading={googleLoading}
+              onClick={() => {
+                void onGoogleSignIn();
+              }}
               leftSection={<GoogleIcon />}
             >
               Sign in with Google

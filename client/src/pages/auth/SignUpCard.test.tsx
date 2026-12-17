@@ -64,4 +64,21 @@ describe("SignUpCard", () => {
       expect(screen.queryByTestId("register-title")).not.toBeInTheDocument();
     });
   });
+
+  it("keeps Google and Facebook sign-up as alerts", async () => {
+    const alertSpy = vi.spyOn(window, "alert").mockImplementation(() => {});
+    const user = userEvent.setup();
+    await renderWrapper(<SignUpCard />);
+
+    await user.click(
+      screen.getByRole("button", { name: "Sign up with Google" })
+    );
+    expect(alertSpy).toHaveBeenCalledWith("Sign up with Google");
+
+    await user.click(
+      screen.getByRole("button", { name: "Sign up with Facebook" })
+    );
+    expect(alertSpy).toHaveBeenCalledWith("Sign up with Facebook");
+    alertSpy.mockRestore();
+  });
 });

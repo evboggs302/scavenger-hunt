@@ -11,7 +11,10 @@ import { HuntQryContextProvider } from "@lib/context/HuntContext";
 import { UserQryContextProvider } from "@lib/context/UserContext";
 import { ApolloClientProvider } from "@apolloClient/apolloClient";
 
-type RenderOptions = RouteObject & { params?: Record<string, string> };
+type RenderOptions = RouteObject & {
+  params?: Record<string, string>;
+  extraRoutes?: RouteObject[];
+};
 
 /**
  * Renders the given UI wrapped in necessary context providers and router.
@@ -24,7 +27,7 @@ export const renderWrapper = async (
   ui: ReactNode,
   options: RenderOptions = {}
 ) => {
-  const { params = {}, ...rest } = options;
+  const { params = {}, extraRoutes = [], ...rest } = options;
 
   const paramsResult = Object.entries(params).reduce(
     (acc, [paramDefinition, paramValue]) => ({
@@ -54,6 +57,7 @@ export const renderWrapper = async (
           </ApolloClientProvider>
         ),
       },
+      ...extraRoutes,
     ],
     {
       initialEntries: [entries],

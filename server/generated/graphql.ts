@@ -89,6 +89,10 @@ export enum FilterSource {
   Team = 'TEAM'
 }
 
+export type GoogleLoginInput = {
+  code: Scalars['String']['input'];
+};
+
 export type Hunt = {
   __typename: 'Hunt';
   _id: Scalars['ID']['output'];
@@ -129,6 +133,7 @@ export type Mutation = {
   deleteTeam: Scalars['Boolean']['output'];
   deleteUser: Scalars['Boolean']['output'];
   login: AuthPayload;
+  loginWithGoogle: AuthPayload;
   logout: Scalars['Boolean']['output'];
   markHuntComplete: Scalars['Boolean']['output'];
   markResponseCorrect: Scalars['Boolean']['output'];
@@ -209,6 +214,11 @@ export type MutationDeleteUserArgs = {
 
 export type MutationLoginArgs = {
   input: LoginInput;
+};
+
+
+export type MutationLoginWithGoogleArgs = {
+  input: GoogleLoginInput;
 };
 
 
@@ -553,6 +563,7 @@ export type ResolversTypes = ResolversObject<{
   CustomerSubscription: ResolverTypeWrapper<CustomerSubscription>;
   DeleteTeamInput: DeleteTeamInput;
   FilterSource: FilterSource;
+  GoogleLoginInput: GoogleLoginInput;
   Hunt: ResolverTypeWrapper<Hunt>;
   Float: ResolverTypeWrapper<Scalars['Float']['output']>;
   LoginInput: LoginInput;
@@ -595,6 +606,7 @@ export type ResolversParentTypes = ResolversObject<{
   CreateTeamsInput: CreateTeamsInput;
   CustomerSubscription: CustomerSubscription;
   DeleteTeamInput: DeleteTeamInput;
+  GoogleLoginInput: GoogleLoginInput;
   Hunt: Hunt;
   Float: Scalars['Float']['output'];
   LoginInput: LoginInput;
@@ -740,6 +752,7 @@ export type MutationResolvers<ContextType = ApolloServerContext, ParentType exte
   deleteTeam?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<MutationDeleteTeamArgs, 'team_id'>>;
   deleteUser?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<MutationDeleteUserArgs, 'user_id'>>;
   login?: Resolver<ResolversTypes['AuthPayload'], ParentType, ContextType, RequireFields<MutationLoginArgs, 'input'>>;
+  loginWithGoogle?: Resolver<ResolversTypes['AuthPayload'], ParentType, ContextType, RequireFields<MutationLoginWithGoogleArgs, 'input'>>;
   logout?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
   markHuntComplete?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<MutationMarkHuntCompleteArgs, 'id'>>;
   markResponseCorrect?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<MutationMarkResponseCorrectArgs, 'id'>>;

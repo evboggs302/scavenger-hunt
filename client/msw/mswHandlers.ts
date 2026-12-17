@@ -1,4 +1,5 @@
 import { loginMock } from "./handlers/auth/loginMock";
+import { loginWithGoogleMock } from "./handlers/auth/loginWithGoogleMock";
 import { registerMock } from "./handlers/auth/registerMock";
 import { usernameExistsMock } from "./handlers/auth/usernameExistsMock";
 import { getHuntsBuyUserIdMock } from "./handlers/hunts/getHuntsByUserMock";
@@ -19,6 +20,7 @@ import { getHuntResultsMock } from "./handlers/results/getHuntResultsMock";
 export const mswHandlers = {
   // AUTH
   loginMock,
+  loginWithGoogleMock,
   logoutMock,
   registerMock,
   usernameExistsMock,
