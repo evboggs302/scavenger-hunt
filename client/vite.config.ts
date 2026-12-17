@@ -37,6 +37,9 @@ export default defineConfig(({ mode }) => {
         env.SERVER_URL_SUBSCRIPTION
       ),
       "process.env.STRIPE_PUBLIC_KEY": JSON.stringify(env.STRIPE_PUBLIC_KEY),
+      "import.meta.env.VITE_GOOGLE_CLIENT_ID": JSON.stringify(
+        env.VITE_GOOGLE_CLIENT_ID ?? ""
+      ),
     },
     resolve: {
       tsconfigPaths: true,
