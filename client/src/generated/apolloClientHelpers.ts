@@ -49,7 +49,7 @@ export type HuntFieldPolicy = {
 	teams?: FieldPolicy<any> | FieldReadFunction<any>,
 	twilio_number?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type MutationKeySpecifier = ('activateHunt' | 'cancelSubscription' | 'createClues' | 'createHunt' | 'createSubscription' | 'createTeams' | 'deleteAllCluesByHuntId' | 'deleteAllResponsesByHunt' | 'deleteAllResponsesByTeam' | 'deleteAllTeamsByHuntId' | 'deleteClueById' | 'deleteHuntById' | 'deleteTeam' | 'deleteUser' | 'login' | 'logout' | 'markHuntComplete' | 'markResponseCorrect' | 'registerUser' | 'resubscribe' | 'sendHint' | 'updateClueDescription' | 'updateClueOrder' | 'updateHunt' | 'updateTeam' | MutationKeySpecifier)[];
+export type MutationKeySpecifier = ('activateHunt' | 'cancelSubscription' | 'createClues' | 'createHunt' | 'createSubscription' | 'createTeams' | 'deleteAllCluesByHuntId' | 'deleteAllResponsesByHunt' | 'deleteAllResponsesByTeam' | 'deleteAllTeamsByHuntId' | 'deleteClueById' | 'deleteHuntById' | 'deleteTeam' | 'deleteUser' | 'login' | 'loginWithGoogle' | 'logout' | 'markHuntComplete' | 'markResponseCorrect' | 'registerUser' | 'resubscribe' | 'sendHint' | 'updateClueDescription' | 'updateClueOrder' | 'updateHunt' | 'updateTeam' | MutationKeySpecifier)[];
 export type MutationFieldPolicy = {
 	activateHunt?: FieldPolicy<any> | FieldReadFunction<any>,
 	cancelSubscription?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -66,6 +66,7 @@ export type MutationFieldPolicy = {
 	deleteTeam?: FieldPolicy<any> | FieldReadFunction<any>,
 	deleteUser?: FieldPolicy<any> | FieldReadFunction<any>,
 	login?: FieldPolicy<any> | FieldReadFunction<any>,
+	loginWithGoogle?: FieldPolicy<any> | FieldReadFunction<any>,
 	logout?: FieldPolicy<any> | FieldReadFunction<any>,
 	markHuntComplete?: FieldPolicy<any> | FieldReadFunction<any>,
 	markResponseCorrect?: FieldPolicy<any> | FieldReadFunction<any>,

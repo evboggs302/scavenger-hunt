@@ -16,6 +16,7 @@ export const SignIn: Story = {
     const { canvasElement, step } = props;
     const { getByTestId } = within(canvasElement);
     expect(getByTestId("login-title")).toBeInTheDocument();
+    expect(getByTestId("login-google")).toBeInTheDocument();
 
     await step("Enter credentials", async () => {
       await userEvent.type(getByTestId("login-username"), "storybook");

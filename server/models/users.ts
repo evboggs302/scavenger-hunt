@@ -34,6 +34,11 @@ export const userSchema = new Schema(
       type: String,
       required: true,
     },
+    google_sub: {
+      type: String,
+      unique: true,
+      sparse: true,
+    },
     account: {
       type: ObjectId,
       ref: "Account",

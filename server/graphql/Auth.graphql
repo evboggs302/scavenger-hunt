@@ -6,6 +6,7 @@ extend type Query {
 extend type Mutation {
   registerUser(input: AddUserInput!): AuthPayload!
   login(input: LoginInput!): AuthPayload!
+  loginWithGoogle(input: GoogleLoginInput!): AuthPayload!
   logout: Boolean!
   deleteUser(user_id: ID!): Boolean!
 }
@@ -26,4 +27,8 @@ input AddUserInput {
 input LoginInput {
   user_name: String!
   password: String!
+}
+
+input GoogleLoginInput {
+  code: String!
 }

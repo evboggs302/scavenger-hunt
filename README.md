@@ -114,4 +114,9 @@ PORT=< 5 digit number >
 
 ACCESS_TOKEN_SECRET=< randomly button smash a long value >
 ACCESS_TOKEN_DURATION=1d
+
+# Google sign-in. The server still boots if these are unset; the login button then fails.
+GOOGLE_CLIENT_ID=< Google OAuth client id >
+GOOGLE_CLIENT_SECRET=< Google OAuth client secret >
+VITE_GOOGLE_CLIENT_ID=< same Google OAuth client id, read by the login page >
 ```
