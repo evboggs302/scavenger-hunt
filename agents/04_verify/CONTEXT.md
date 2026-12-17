@@ -2,9 +2,8 @@
 
 ## Inputs
 
+- `agents/01_define/outputs/<slug>/brief.md`, `agents/02_design/outputs/<slug>/contract.md`, and `test-plan.md` (`Status: approved` on each, and every open question has a response per `agents/_shared/stage-gates.md`)
 - `agents/03_implement/outputs/<slug>/change-log.md` (`Status: approved`; plus `deviations.md` when that file exists, also `Status: approved`. If `<slug>` is omitted and multiple implementations exist, list them and ask which to verify). Every open question on the change log, deviations file, brief, contract, and test plan has a response (`agents/_shared/stage-gates.md`).
-- `agents/02_design/outputs/<slug>/test-plan.md` and `contract.md`
-- `agents/01_define/outputs/<slug>/brief.md` acceptance criteria
 - Shared: `testing.md`, `deploy.md`, `twilio.md`, `mcp.md`, `stage-gates.md`
 
 ## What it does

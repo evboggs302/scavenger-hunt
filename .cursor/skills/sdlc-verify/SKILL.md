@@ -21,9 +21,9 @@ Run this on the human's computer, in the checkout they have open. Follow `agents
 
 Follow `agents/_shared/stage-gates.md`.
 
-Verify starts only when `agents/03_implement/outputs/<slug>/change-log.md` says `Status: approved`, and `deviations.md` does too when that file exists. A **proceed** or **approved** in this message records approval on the current stage first. When that stage is implement, those files become `Status: approved` and verify may start. `verify-report.md` is then written with `Status: draft`. If a required implement file is still not `Status: approved`, stop and do not launch the subagent.
+Verify starts only when `brief.md`, `contract.md`, `test-plan.md`, and `change-log.md` say `Status: approved`, and `deviations.md` does too when that file exists. A **proceed** or **approved** that also asks for a revision does not approve. Record approval through `agents/_shared/stage-gates.md`, including when `<slug>` was omitted and only one implementation was selected. Do not approve the report while an earlier artifact is not `Status: approved` or still has a question with no response. When that current stage is implement, those files become `Status: approved` and verify may start. `verify-report.md` is then written with `Status: draft`. If a required earlier file is still not `Status: approved`, stop and do not launch the subagent.
 
-When `verify-report.md` already exists and is the stage awaiting approval, **proceed** or **approved** sets `Status: approved` on it and stops. A question with no response leaves `Status` unchanged. The same word does not approve a report this run just created.
+When `verify-report.md` already exists and is the stage awaiting approval, **proceed** or **approved** without a revision sets `Status: approved` on it and stops. A question with no response leaves `Status` unchanged. The same word does not approve a report this run just created.
 
 ## If you are already the sdlc-verify subagent
 
@@ -42,4 +42,4 @@ Do not run the verify commands yourself before the subagent returns.
 
 If `sdlc-verify` is not an available subagent type, read `.cursor/agents/sdlc-verify.md` and follow it in this conversation.
 
-When the stage finishes, relay its gate summary (slug, report path, each open question and its response, checklist) and stop. Do not claim the change is ready to merge. When the human then says **proceed** or **approved**, set `Status: approved` on `verify-report.md` (`agents/_shared/stage-gates.md`) and stop again. A question with no response means the gate has not passed and `Status` stays unchanged. A response shows the question was read and not ignored.
+When the stage finishes, relay its gate summary (slug, report path, each open question and its response, checklist) and stop. Do not claim the change is ready to merge. When the human then says **proceed** or **approved** without asking for a revision, record approval through `agents/_shared/stage-gates.md` and stop again. A question with no response means the gate has not passed and `Status` stays unchanged. A response shows the question was read and not ignored.

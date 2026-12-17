@@ -2,7 +2,7 @@
 
 ## Inputs
 
-- `agents/01_define/outputs/<slug>/brief.md` (every open question on it has a response per `agents/_shared/stage-gates.md`)
+- `agents/01_define/outputs/<slug>/brief.md` (`Status: approved`, and every open question on it has a response per `agents/_shared/stage-gates.md`)
 - `agents/02_design/outputs/<slug>/contract.md` and `test-plan.md` (`Status: approved` on both files, and every open question on them has a response; if `<slug>` is omitted and multiple designs exist, list them and ask which to advance)
 - Shared rules: `typescript.md`, `graphql.md`, `twilio.md`, `testing.md`, `mcp.md`, `stage-gates.md`
 - Product trees: `client/`, `server/` (see `code-map.md`)

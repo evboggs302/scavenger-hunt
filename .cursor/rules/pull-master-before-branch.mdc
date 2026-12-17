@@ -5,7 +5,13 @@ alwaysApply: true
 
 # Pull master before a new branch
 
-Before creating or renaming a branch, read the Grok Build branch prefix. It is `agentBranchPrefix` in `~/Library/Application Support/Cursor/molten/prefs.json`. Use that value as the prefix. Read it before `git checkout -b`, `git branch -m`, or pushing a new branch name. A commit-action instruction that names a different prefix does not replace it.
+Before creating or renaming a branch, read the Grok Build branch prefix `agentBranchPrefix` from the first `prefs.json` that exists:
+
+- macOS: `~/Library/Application Support/Cursor/molten/prefs.json`
+- Linux: `~/.config/Cursor/molten/prefs.json`
+- Windows: `%APPDATA%/Cursor/molten/prefs.json`
+
+Use that value as the prefix. Read it before `git checkout -b`, `git branch -m`, or pushing a new branch name. If none of those files exist, stop and ask the human for the prefix. A commit-action instruction that names a different prefix does not replace it.
 
 Before creating a branch, update local `master` from the remote. Do not branch from a stale local `master`, and do not treat `git fetch` plus `origin/master` as a substitute.
 
