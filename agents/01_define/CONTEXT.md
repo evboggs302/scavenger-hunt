@@ -51,10 +51,10 @@ Do **not** commit these files. Do **not** bury the brief inside `client/` or `se
 1. Write the outputs above.
 2. Present `brief.md` (path + contents or clear summary) to the human.
 3. Walk the checklist aloud or in chat.
-4. Confirm every open question for this slug has a response (`agents/_shared/stage-gates.md`). A missing response fails the gate. **proceed** applies after those responses are already written.
-5. **Stop.** Do not open `02_design`, edit product code, or claim the feature is designed until the human says **proceed**.
+4. Confirm every open question for this slug has a response (`agents/_shared/stage-gates.md`). A missing response fails the gate. **proceed** or **approved** records `Status: approved` on `brief.md` only after those responses are already written. That write does not open the next stage.
+5. **Stop.** Do not open `02_design`, edit product code, or claim the feature is designed. The human starts design with `/sdlc-design` only after `brief.md` says `Status: approved`.
 
-Pass → proceed to `agents/02_design/`. Fail → revise brief; do not design yet.
+Pass → `brief.md` is `Status: approved`, then the human starts `agents/02_design/`. Fail → revise the brief and leave `Status: draft`.
 
 ## Shared refs
 

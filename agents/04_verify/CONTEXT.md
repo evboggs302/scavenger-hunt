@@ -2,9 +2,8 @@
 
 ## Inputs
 
-- `agents/03_implement/outputs/<slug>/change-log.md` (+ `deviations.md` if any; if `<slug>` is omitted and multiple implementations exist, list them and ask which to verify). Every open question on the change log, deviations file, brief, contract, and test plan has a response (`agents/_shared/stage-gates.md`).
-- `agents/02_design/outputs/<slug>/test-plan.md` and `contract.md`
-- `agents/01_define/outputs/<slug>/brief.md` acceptance criteria
+- `agents/01_define/outputs/<slug>/brief.md`, `agents/02_design/outputs/<slug>/contract.md`, and `test-plan.md` (`Status: approved` on each, and every open question has a response per `agents/_shared/stage-gates.md`)
+- `agents/03_implement/outputs/<slug>/change-log.md` (`Status: approved`; plus `deviations.md` when that file exists, also `Status: approved`. If `<slug>` is omitted and multiple implementations exist, list them and ask which to verify). Every open question on the change log, deviations file, brief, contract, and test plan has a response (`agents/_shared/stage-gates.md`).
 - Shared: `testing.md`, `deploy.md`, `twilio.md`, `mcp.md`, `stage-gates.md`
 
 ## What it does
@@ -60,9 +59,9 @@ Read the local `scavenger` database with the `mongodb` server (`agents/_shared/m
 
 Write under `agents/04_verify/outputs/<slug>/` (gitignored, local only — create the folder if needed, matching the `<slug>` from `03_implement`):
 
-| File               | Purpose                                                                                       |
-| ------------------ | --------------------------------------------------------------------------------------------- |
-| `verify-report.md` | Commands run, pass/fail, Storybook/Twilio notes, residual risk, open questions with responses |
+| File               | Purpose                                                                                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `verify-report.md` | Commands run, pass/fail, Storybook/Twilio notes, residual risk, `Status: draft` until the human approves, open questions with responses |
 
 Do **not** commit this file. Do **not** treat verify notes as product code.
 
@@ -85,10 +84,10 @@ Do **not** commit this file. Do **not** treat verify notes as product code.
 1. Write `verify-report.md`.
 2. Present it to the human (commands, Twilio/Storybook notes, residual risk).
 3. Walk the checklist.
-4. Confirm every open question for this slug has a response (`agents/_shared/stage-gates.md`), including questions already recorded on the brief, contract, test plan, and change log. A missing response fails the gate. **proceed** applies after those responses are already written.
-5. **Stop.** Do not claim “ready to merge” until the human reviews the report. Failures return to `03_implement` (or earlier if the contract was wrong).
+4. Confirm every open question for this slug has a response (`agents/_shared/stage-gates.md`), including questions already recorded on the brief, contract, test plan, and change log. A missing response fails the gate. **proceed** or **approved** records `Status: approved` on `verify-report.md` only after those responses are already written.
+5. **Stop.** Do not claim “ready to merge” until the human says **proceed** or **approved** and `verify-report.md` says `Status: approved`. Failures return to `03_implement` (or earlier if the contract was wrong).
 
-Pass → ready for PR review / merge. Fail → return to `03_implement` (or earlier if the contract was wrong).
+Pass → `verify-report.md` is `Status: approved`, then the change is ready for PR review / merge. Fail → return to `03_implement` (or earlier if the contract was wrong) and leave `Status: draft`.
 
 ## Shared refs
 

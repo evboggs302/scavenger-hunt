@@ -13,16 +13,19 @@ You are already this agent. Do the stage yourself. Do not launch another `sdlc-v
 2. Resolve `<slug>` from `agents/03_implement/outputs/`:
    - If `<slug>` was provided, load `agents/01_define/outputs/<slug>/brief.md`, `agents/02_design/outputs/<slug>/contract.md`, `agents/02_design/outputs/<slug>/test-plan.md`, and `agents/03_implement/outputs/<slug>/change-log.md` (plus `deviations.md` if present). If the change log is missing, list available slugs and stop.
    - If `<slug>` was omitted: with no implementations, stop and tell the user to run `/sdlc-implement` first. With one, select it and say which slug you are verifying. With two or more, list each slug and its one-line summary, then stop and ask which slug to verify.
-3. Read open questions on the brief, contract, test plan, change log, and deviations file (`agents/_shared/stage-gates.md`). If any question has no response, or a required section is missing, stop and ask for that response. A response shows the question was read and not ignored. Do not start verify until every earlier question has a response.
-4. Run the Always commands from `agents/04_verify/CONTEXT.md`. Exercise Storybook when UI changed. When Twilio, SMS, MMS, or webhook behavior changed, follow `agents/_shared/twilio.md` and the fixture checks in the stage context (`rawTwilioResponses`; never log tokens).
-5. Write `agents/04_verify/outputs/<slug>/verify-report.md` with `Slug: <slug>` at the top. Local only. Never commit it. Record commands, pass/fail, Storybook or Twilio notes, residual risk, and an `## Open questions` section.
-6. Mark each acceptance criterion from the brief done or not done.
-7. Apply `agents/_shared/stage-gates.md` before the gate summary. List each open question for the slug with its response. If any question has no response, ask for one and do not present the gate as passed.
-8. Return a gate summary:
-   - slug and artifact path
-   - the verify report
-   - each open question and its response
-   - each `04_verify` checklist item marked pass or fail
-   - a stop line: waiting for human review of the report
+3. After the slug is resolved, including the only-implementation selection: if the message asks for a revision, revise the report and leave `Status: draft`. Do not set `Status: approved`. If `verify-report.md` already exists and the user is saying **proceed** or **approved** without a revision, record approval only through `agents/_shared/stage-gates.md` and return the gate summary. Do not approve the report while `brief.md`, `contract.md`, `test-plan.md`, `change-log.md`, or an existing `deviations.md` is not `Status: approved`. Do not rewrite the report on that approval.
+4. Start only when `brief.md`, `contract.md`, `test-plan.md`, and `change-log.md` say `Status: approved`, and `deviations.md` does too when that file exists (`agents/_shared/stage-gates.md`). When this message says **proceed** or **approved** and does not ask for a revision, record that approval on the current stage first. If a required file is still not `Status: approved`, stop. Do not verify.
+5. Read open questions on the brief, contract, test plan, change log, and deviations file (`agents/_shared/stage-gates.md`). If any question has no response, or a required section is missing, stop and ask for that response. A response shows the question was read and not ignored. Do not start verify until every earlier question has a response.
+6. Run the Always commands from `agents/04_verify/CONTEXT.md`. Exercise Storybook when UI changed. When Twilio, SMS, MMS, or webhook behavior changed, follow `agents/_shared/twilio.md` and the fixture checks in the stage context (`rawTwilioResponses`; never log tokens).
+7. Write `agents/04_verify/outputs/<slug>/verify-report.md` with `Slug: <slug>` and `Status: draft` at the top. Local only. Never commit it. Record commands, pass/fail, Storybook or Twilio notes, residual risk, and an `## Open questions` section. Leave `Status: draft` on a report this run just created. Approval of this stage is the later **proceed** or **approved** in step 3.
+8. Mark each acceptance criterion from the brief done or not done.
+9. Apply `agents/_shared/stage-gates.md` before the gate summary. List each open question for the slug with its response. If any question has no response, ask for one and do not present the gate as passed.
+10. Return a gate summary:
+
+- slug and artifact path
+- the verify report
+- each open question and its response
+- each `04_verify` checklist item marked pass or fail
+- a stop line: waiting for the human to say **proceed** or **approved**
 
 Failures return to `03_implement`, or to an earlier stage when the contract was wrong. Do not claim merge-ready until the human reviews the report.

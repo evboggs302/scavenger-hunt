@@ -17,13 +17,21 @@ Run this on the human's computer, in the checkout they have open. Follow `agents
 - `/sdlc-design <slug>` — design that workstream.
 - `/sdlc-design` — the agent discovers workstreams under `agents/01_define/outputs/`.
 
+## Status
+
+Follow `agents/_shared/stage-gates.md`.
+
+Design starts only when `agents/01_define/outputs/<slug>/brief.md` says `Status: approved`. A **proceed** or **approved** that also asks for a revision does not approve. Record approval through `agents/_shared/stage-gates.md`, including when `<slug>` was omitted and only one brief was selected. Do not approve design while the brief is not `Status: approved` or still has a question with no response. When that current stage is define, the brief becomes `Status: approved` and design may start. `contract.md` and `test-plan.md` are then written with `Status: draft`. If the brief is still not `Status: approved`, stop and do not launch the subagent.
+
+When `contract.md` and `test-plan.md` already exist and are the stage awaiting approval, **proceed** or **approved** without a revision sets `Status: approved` on both and stops. Do not open `03_implement`. A question with no response leaves `Status` unchanged. The same word does not approve files this run just created.
+
 ## If you are already the sdlc-design subagent
 
 Follow `.cursor/agents/sdlc-design.md` and `agents/_shared/mcp.md`. Do not launch another subagent.
 
 ## Otherwise
 
-Launch exactly one `sdlc-design` subagent with the Task tool:
+Apply the Status section first. Launch exactly one `sdlc-design` subagent with the Task tool:
 
 - `subagent_type`: `sdlc-design`
 - `run_in_background`: false
@@ -34,4 +42,4 @@ Do not write `contract.md` yourself before the subagent returns.
 
 If `sdlc-design` is not an available subagent type, read `.cursor/agents/sdlc-design.md` and follow it in this conversation.
 
-When the stage finishes, relay its gate summary (slug, artifact paths, each open question and its response, checklist, next command) and stop. Do not open `03_implement`. A question with no response means the gate has not passed. A response shows the question was read and not ignored.
+When the stage finishes, relay its gate summary (slug, artifact paths, each open question and its response, checklist, next command) and stop. Do not open `03_implement`. When the human then says **proceed** or **approved** without asking for a revision, record approval through `agents/_shared/stage-gates.md` and stop again. A question with no response means the gate has not passed and `Status` stays unchanged. A response shows the question was read and not ignored.

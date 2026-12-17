@@ -2,7 +2,7 @@
 
 ## Inputs
 
-- `agents/01_define/outputs/<slug>/brief.md` (required; must already be human-approved, and every open question on it has a response per `agents/_shared/stage-gates.md`; if `<slug>` is omitted and multiple briefs exist, list them and ask which to advance)
+- `agents/01_define/outputs/<slug>/brief.md` (required; `Status: approved` on that file, and every open question on it has a response per `agents/_shared/stage-gates.md`; if `<slug>` is omitted and multiple briefs exist, list them and ask which to advance)
 - Current GraphQL SDL: `server/graphql/*.graphql`
 - Related client operations under `client/src/graphql/`
 - Shared rules: `agents/_shared/graphql.md`, `twilio.md` (if SMS/MMS/webhook), `typescript.md`, `mcp.md`, `stage-gates.md`
@@ -39,10 +39,10 @@ Never hand-edit `server/generated/` or `client/src/generated/`. Stale generated 
 
 Write under `agents/02_design/outputs/<slug>/` (gitignored, local only — create the folder if needed, matching the `<slug>` from `01_define`):
 
-| File           | Purpose                                                                 |
-| -------------- | ----------------------------------------------------------------------- |
-| `contract.md`  | Schema/API/UI contract + authz + errors + open questions with responses |
-| `test-plan.md` | What `03`/`04` must prove, plus open questions with responses           |
+| File           | Purpose                                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `contract.md`  | `Slug`, `Status: draft` until the human approves, schema/API/UI contract + authz + errors + open questions with responses |
+| `test-plan.md` | `Slug`, `Status: draft` until the human approves, what `03`/`04` must prove, plus open questions with responses           |
 
 Optional: draft `.graphql` snippets pasted into `contract.md` (landed for real in `03_implement`).
 
@@ -66,10 +66,10 @@ Do **not** commit these files. Product code still lands only in `client/` / `ser
 1. Write the outputs above.
 2. Present `contract.md` and `test-plan.md` to the human.
 3. Walk the checklist.
-4. Confirm every open question for this slug has a response (`agents/_shared/stage-gates.md`), including questions already recorded on the brief. A missing response fails the gate. **proceed** applies after those responses are already written.
-5. **Stop.** Do not open `03_implement` or write product code until the human says **proceed**.
+4. Confirm every open question for this slug has a response (`agents/_shared/stage-gates.md`), including questions already recorded on the brief. A missing response fails the gate. **proceed** or **approved** records `Status: approved` on `contract.md` and `test-plan.md` only after those responses are already written. That write does not open the next stage.
+5. **Stop.** Do not open `03_implement` or write product code. The human starts implementation with `/sdlc-implement` only after both design files say `Status: approved`.
 
-Pass → `agents/03_implement/`. Fail → revise contract; do not code yet.
+Pass → `contract.md` and `test-plan.md` are `Status: approved`, then the human starts `agents/03_implement/`. Fail → revise the contract and leave `Status: draft`.
 
 ## Shared refs
 
