@@ -13,6 +13,7 @@ const PUBLIC_OPERATIONS = [
   "UsernameExists",
   "LoginUser",
   "LoginWithGoogle",
+  "RegisterWithGoogle",
   "EmailExists",
 ];
 

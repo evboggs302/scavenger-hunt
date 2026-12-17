@@ -22,8 +22,11 @@ export const SignUp: Story = {
   },
   play: async (props) => {
     const { canvasElement, step } = props;
-    const { getByTestId } = within(canvasElement);
+    const { getByRole, getByTestId } = within(canvasElement);
     expect(getByTestId("register-title")).toBeInTheDocument();
+    expect(
+      getByRole("button", { name: "Sign up with Google" })
+    ).toBeInTheDocument();
 
     await step("Enter credentials", async () => {
       await userEvent.type(getByTestId("register-username"), "storybook");

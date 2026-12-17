@@ -2,6 +2,7 @@ import { Resolvers } from "@generated/graphql";
 import { registerUser } from "../registerUser";
 import { loginUser } from "../loginUser";
 import { loginWithGoogle } from "../loginWithGoogle";
+import { registerWithGoogle } from "../registerWithGoogle";
 import { deleteUser } from "../deleteUser";
 import { logout } from "../logout";
 import { UserModel } from "@models/users";
@@ -11,6 +12,7 @@ const resolver: Resolvers = {
     registerUser,
     login: loginUser,
     loginWithGoogle,
+    registerWithGoogle,
     deleteUser,
     logout,
   },
