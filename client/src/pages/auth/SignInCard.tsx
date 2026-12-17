@@ -132,14 +132,6 @@ export const SignInCard = () => {
             >
               Sign in with Google
             </Button>
-            <Button
-              fullWidth
-              variant="outline"
-              onClick={() => alert("Sign in with Facebook")}
-              leftSection={<FacebookIcon />}
-            >
-              Sign in with Facebook
-            </Button>
             <Text ta="center">
               Need an account?{" "}
               <Anchor component={Link} to="/register">

@@ -63,14 +63,6 @@ export const SignUpAlternates = () => {
       >
         Sign up with Google
       </Button>
-      <Button
-        fullWidth
-        variant="outline"
-        onClick={() => alert("Sign up with Facebook")}
-        leftSection={<FacebookIcon />}
-      >
-        Sign up with Facebook
-      </Button>
       <Text ta="center">
         Already have an account?{" "}
         <Anchor component={Link} to="/login">
