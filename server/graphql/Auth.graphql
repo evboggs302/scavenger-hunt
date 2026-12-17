@@ -7,6 +7,7 @@ extend type Mutation {
   registerUser(input: AddUserInput!): AuthPayload!
   login(input: LoginInput!): AuthPayload!
   loginWithGoogle(input: GoogleLoginInput!): AuthPayload!
+  registerWithGoogle(input: GoogleLoginInput!): AuthPayload!
   logout: Boolean!
   deleteUser(user_id: ID!): Boolean!
 }

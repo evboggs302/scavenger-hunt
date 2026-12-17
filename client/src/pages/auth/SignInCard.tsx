@@ -1,6 +1,15 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { FormProvider, type SubmitHandler, useForm } from "react-hook-form";
-import { Button, Divider, Loader, Stack, Title } from "@mantine/core";
+import {
+  Anchor,
+  Button,
+  Divider,
+  Loader,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
 import { GoogleIcon, FacebookIcon } from "@lib/components/Icons/CustomIcons";
 import { requestGoogleAuthorizationCode } from "@features/auth/google/requestGoogleAuthorizationCode";
 import { useLoginMutation } from "@features/auth/hooks/useLoginMutation";
@@ -131,6 +140,12 @@ export const SignInCard = () => {
             >
               Sign in with Facebook
             </Button>
+            <Text ta="center">
+              Need an account?{" "}
+              <Anchor component={Link} to="/register">
+                Sign up
+              </Anchor>
+            </Text>
           </Stack>
         </AuthCard>
       </AuthCardContainer>

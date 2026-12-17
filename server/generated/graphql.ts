@@ -138,6 +138,7 @@ export type Mutation = {
   markHuntComplete: Scalars['Boolean']['output'];
   markResponseCorrect: Scalars['Boolean']['output'];
   registerUser: AuthPayload;
+  registerWithGoogle: AuthPayload;
   resubscribe: CustomerSubscription;
   sendHint: Scalars['Boolean']['output'];
   updateClueDescription: CluePayload;
@@ -234,6 +235,11 @@ export type MutationMarkResponseCorrectArgs = {
 
 export type MutationRegisterUserArgs = {
   input: AddUserInput;
+};
+
+
+export type MutationRegisterWithGoogleArgs = {
+  input: GoogleLoginInput;
 };
 
 
@@ -757,6 +763,7 @@ export type MutationResolvers<ContextType = ApolloServerContext, ParentType exte
   markHuntComplete?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<MutationMarkHuntCompleteArgs, 'id'>>;
   markResponseCorrect?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<MutationMarkResponseCorrectArgs, 'id'>>;
   registerUser?: Resolver<ResolversTypes['AuthPayload'], ParentType, ContextType, RequireFields<MutationRegisterUserArgs, 'input'>>;
+  registerWithGoogle?: Resolver<ResolversTypes['AuthPayload'], ParentType, ContextType, RequireFields<MutationRegisterWithGoogleArgs, 'input'>>;
   resubscribe?: Resolver<ResolversTypes['CustomerSubscription'], ParentType, ContextType>;
   sendHint?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<MutationSendHintArgs, 'input'>>;
   updateClueDescription?: Resolver<ResolversTypes['CluePayload'], ParentType, ContextType, RequireFields<MutationUpdateClueDescriptionArgs, 'input'>>;

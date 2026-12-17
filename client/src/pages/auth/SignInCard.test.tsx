@@ -217,6 +217,15 @@ describe("SignInCard", () => {
     expect(screen.getByTestId("login-title")).toBeInTheDocument();
   });
 
+  it("links to the register page", async () => {
+    await renderWrapper(<SignInCard />);
+
+    expect(screen.getByRole("link", { name: "Sign up" })).toHaveAttribute(
+      "href",
+      "/register"
+    );
+  });
+
   it("still alerts for Facebook sign-in", async () => {
     const user = userEvent.setup();
     await renderWrapper(<SignInCard />);
