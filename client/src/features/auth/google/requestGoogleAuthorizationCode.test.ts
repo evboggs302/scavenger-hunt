@@ -91,6 +91,35 @@ describe("requestGoogleAuthorizationCode", () => {
     expect(initCodeClient).not.toHaveBeenCalled();
   });
 
+  it("retries after a finished GIS script failed without the client", async () => {
+    delete window.google;
+    const script = document.createElement("script");
+    script.src = GIS_SCRIPT_SRC;
+    script.dataset.gis = "loaded";
+    document.head.appendChild(script);
+
+    await expect(requestGoogleAuthorizationCode()).rejects.toThrow(
+      "Google sign-in failed."
+    );
+
+    const retry = requestGoogleAuthorizationCode();
+    const injected = document.querySelector<HTMLScriptElement>(
+      `script[src="${GIS_SCRIPT_SRC}"]`
+    );
+    expect(injected).not.toBeNull();
+    expect(injected).not.toBe(script);
+
+    installGoogle();
+    injected?.dispatchEvent(new Event("load"));
+
+    await vi.waitFor(() => {
+      expect(initCodeClient).toHaveBeenCalledTimes(1);
+    });
+    const config = initCodeClient.mock.calls[0][0];
+    config.callback({ code: "auth-code" });
+    await expect(retry).resolves.toBe("auth-code");
+  });
+
   it("uses an existing GIS script that loads after the click", async () => {
     delete window.google;
     const script = document.createElement("script");

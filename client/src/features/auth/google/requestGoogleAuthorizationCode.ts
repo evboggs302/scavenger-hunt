@@ -58,8 +58,8 @@ const loadGoogleIdentityServices = () => {
     return googleIdentityLoad;
   }
 
-  googleIdentityLoad = new Promise<void>((resolve, reject) => {
-    let settled = false;
+  let settled = false;
+  const pending = new Promise<void>((resolve, reject) => {
     const clearLoadTimeout = () => {
       if (googleIdentityLoadTimeout) {
         clearTimeout(googleIdentityLoadTimeout);
@@ -130,7 +130,10 @@ const loadGoogleIdentityServices = () => {
     document.head.appendChild(script);
   });
 
-  return googleIdentityLoad;
+  if (!settled) {
+    googleIdentityLoad = pending;
+  }
+  return pending;
 };
 
 export const resetGoogleIdentityLoadForTests = () => {
