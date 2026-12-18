@@ -53,7 +53,7 @@ Read the local `scavenger` database with the `mongodb` server (`agents/_shared/m
 
 Run the review-security skill on the branch changes. Launch one `security-review` subagent. Do not compute the diff for it. Use `Diff: branch changes` against `master`.
 
-When it reports findings, fix them in the product code, commit those fixes on the feature branch, and run the review again. Repeat until the latest run reports no issues. That clean local review is the security approval.
+When it reports findings, fix them in the product code, commit those fixes on the feature branch, and run the review again. Repeat until the latest run reports no issues. That clean local review is the security approval. Before each fix, apply the churn escape hatch below. Do not apply a fix that the hatch refuses.
 
 Do not push the branch, and do not open a pull request, until that latest local security review reports no issues. A push publishes the branch. Leave stage `outputs/` uncommitted. Do not commit secrets or unrelated files. Do not commit on `master`.
 
@@ -72,10 +72,21 @@ Stay on that pull request. Follow the automate skill on it, and use that skill t
 
 - Read live pull request state on every pass (`gh pr view`, reviews, and checks). Prefer pull request and CI subscriptions when those tools are available. Do not merge because BugBot has not spoken yet.
 - BugBot has approved the current head when its latest review on that head reports no findings, does not request changes, and leaves no unresolved BugBot thread.
-- When BugBot reports a finding, the automate skill fixes the real issue, commits, pushes, replies on the thread, and waits for BugBot to review the new head. A finding that is already fixed or does not apply gets a reply with the reason, and the thread is resolved.
-- When checks fail, fix the failure, push, and wait for BugBot on that new head before merging.
+- The automate skill is how review keeps moving. A new finding is fixed, committed, pushed, and replied to, then BugBot reviews that head. A finding that is already fixed or does not apply gets a reply with the reason, and the thread is resolved.
+- Before each edit, apply the churn escape hatch below. A loop that hatch surfaces is left for the human. The automate skill still moves every other open finding.
+- When checks fail, fix the failure, push, and wait for BugBot on that new head before merging. The churn escape hatch still applies to that fix.
 - When BugBot has approved the current head and every check on that head has passed, squash-merge with `gh pr merge --squash`.
-- Record the merge in `verify-report.md`. Set `Status: approved` only after the pull request has merged and every check on the merged head has passed.
+- Record the merge in `verify-report.md`. Set `Status: approved` only after the pull request has merged and every check on the merged head has passed. Do not merge while a surfaced churn loop has no response.
+
+### Churn escape hatch
+
+Verify records each change it makes in this run: the finding, the files, and what the edit did.
+
+Stop before an edit that undoes a change this run made, redoes a change this run undid, or changes the same lines again for a finding this run already changed. Do not commit that edit and do not push it.
+
+Write the loop under `## Churn` in `verify-report.md`: the finding, each change, the edit that was refused, and the commits already on the branch. Tell the human that list. Leave `Status: draft`. Do not merge while that loop has no response.
+
+The automate skill keeps every other open finding moving. A new finding that is not this loop is still fixed, committed, pushed, and replied to. A later message that says what to do with the surfaced loop continues through the automate skill from that instruction. A bare **proceed** does not repeat the refused edit.
 
 ### Before merge / deploy notes
 
@@ -86,9 +97,9 @@ Stay on that pull request. Follow the automate skill on it, and use that skill t
 
 Write under `agents/04_verify/outputs/<slug>/` (gitignored, local only — create the folder if needed, matching the `<slug>` from `03_implement`):
 
-| File               | Purpose                                                                                                                                                                             |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `verify-report.md` | Commands run, pass/fail, security review, pull request URL, BugBot and merge notes, residual risk, `Status: draft` until the pull request has merged, open questions with responses |
+| File               | Purpose                                                                                                                                                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verify-report.md` | Commands run, pass/fail, security review, pull request URL, BugBot and merge notes, residual risk, any `## Churn` loop, `Status: draft` until the pull request has merged, open questions with responses |
 
 Do **not** commit this file. Do **not** treat verify notes as product code.
 
@@ -117,7 +128,7 @@ When the pull request for this slug has already merged, skip steps 1–5. Do not
 2. Run the local security review. Fix and re-review until the latest run reports no issues, committing those product fixes. Until that run is clean, do not push and do not open a pull request.
 3. Present the report (commands, security review, Twilio/Storybook notes, residual risk). A missing response on an open question stops the stage here. Do not push and do not open the pull request.
 4. Only after that latest local security review reports no issues, push and open the pull request. BugBot starts from that open pull request.
-5. Follow the automate skill on that pull request and fix BugBot findings until BugBot approves the current head and every check on that head has passed, then squash-merge it. Do not merge while a check is still running or failing.
+5. Follow the automate skill on that pull request and fix BugBot findings until BugBot approves the current head and every check on that head has passed, then squash-merge it. Do not merge while a check is still running or failing. Apply the churn escape hatch before each edit. A surfaced loop is shown to the human and left alone. The automate skill still moves every other finding. Do not merge while that loop has no response.
 6. After the pull request has merged, read the checks on the merged head and stop. When every one has passed, set `Status: approved` and stop. When one is still running, wait and stop. Do not open another pull request. When one has failed, record that failure, leave `Status: draft`, and stop. A green check on an open pull request does not approve the report.
 
 Failures in the checks or a security finding that cannot be fixed return to `03_implement` (or earlier if the contract was wrong) and leave `Status: draft`. Do not open the pull request in that case.
