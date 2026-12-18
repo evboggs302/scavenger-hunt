@@ -56,7 +56,7 @@ Do **not** commit stage `outputs/`. Do **not** put briefs or contracts into prod
 When the human says **proceed** or **approved**, and every open question already has a response (`agents/_shared/stage-gates.md`):
 
 1. Set `Status: approved` on `change-log.md`, and on `deviations.md` when that file exists.
-2. Commit the product changes on the feature branch. Include the tracked files this stage changed. Leave out `agents/*/outputs/`, secrets, `.env` files, and anything unrelated in the working tree.
+2. Commit the product changes on the feature branch. Include new untracked product files and files git already tracks. Leave out `agents/*/outputs/`, secrets, `.env` files, and anything unrelated in the working tree.
 3. Use a short commit message that says why, in the repo’s style. Do not create an empty commit. Do not push. Do not open a pull request.
 
 Then stop. Do not open `04_verify`.
