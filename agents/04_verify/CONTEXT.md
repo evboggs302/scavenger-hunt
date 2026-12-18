@@ -111,12 +111,14 @@ Do **not** commit this file. Do **not** treat verify notes as product code.
 
 ### Gate (hard stop)
 
+When the pull request for this slug has already merged, skip steps 1–5. Do not rewrite `verify-report.md` as `Status: draft`, and do not start another security review or pull request. Read the checks on the merged head, follow step 6, and stop.
+
 1. Write `verify-report.md` with `Status: draft`.
 2. Run the local security review. Fix and re-review until the latest run reports no issues, committing those product fixes. Until that run is clean, do not push and do not open a pull request.
 3. Present the report (commands, security review, Twilio/Storybook notes, residual risk). A missing response on an open question stops the stage here. Do not push and do not open the pull request.
 4. Only after that latest local security review reports no issues, push and open the pull request. BugBot starts from that open pull request.
 5. Follow the automate skill on that pull request and fix BugBot findings until BugBot approves the current head and every check on that head has passed, then squash-merge it. Do not merge while a check is still running or failing.
-6. After the pull request has merged, read the checks on the merged head. When every one has passed, set `Status: approved`. When one is still running, wait, and do not open another pull request. When one has failed, record that failure, leave `Status: draft`, and stop. A green check on an open pull request does not approve the report.
+6. After the pull request has merged, read the checks on the merged head and stop. When every one has passed, set `Status: approved` and stop. When one is still running, wait and stop. Do not open another pull request. When one has failed, record that failure, leave `Status: draft`, and stop. A green check on an open pull request does not approve the report.
 
 Failures in the checks or a security finding that cannot be fixed return to `03_implement` (or earlier if the contract was wrong) and leave `Status: draft`. Do not open the pull request in that case.
 
