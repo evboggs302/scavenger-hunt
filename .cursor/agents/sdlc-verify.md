@@ -26,15 +26,15 @@ Diff: branch changes
 Base Branch: master
 ```
 
-When it reports findings, fix them, commit those product fixes on the feature branch, and run the review again. Repeat until the latest local security review reports no issues. Before each fix, apply the churn escape hatch in `agents/04_verify/CONTEXT.md`. When it trips, do not repeat that edit. Do not push, and do not open a pull request, before that latest run is clean.
+When it reports findings, fix them, commit those product fixes on the feature branch, and run the review again. Repeat until the latest local security review reports no issues. Before the first review, create `agents/04_verify/outputs/<slug>/verify-report.md` when it is missing, with `Slug:`, `Status: draft`, and an `## Churn` section. Before each fix, apply the churn escape hatch in `agents/04_verify/CONTEXT.md`. When it trips, write the loop under that `## Churn` section, tell the human, and stop. Do not run the security review again for that loop, and do not return to `03_implement` for it. Do not push, and do not open a pull request, before that latest run is clean and no surfaced churn loop is waiting.
 
-8. If the pull request for this slug has already merged, do not write this file again. Stop. Otherwise write `agents/04_verify/outputs/<slug>/verify-report.md` with `Slug: <slug>` and `Status: draft` at the top. Local only. Never commit it. Record commands, pass/fail, the security review, Storybook or Twilio notes, residual risk, and an `## Open questions` section. Leave `Status: draft` until the pull request has merged and every check on the merged head has passed.
+8. If the pull request for this slug has already merged, do not write this file again. Stop. Otherwise update `agents/04_verify/outputs/<slug>/verify-report.md`. Keep `Slug: <slug>`, `Status: draft`, and the existing `## Churn` section. Add commands, pass/fail, the security review, Storybook or Twilio notes, residual risk, and an `## Open questions` section. Do not replace the file in a way that drops `## Churn`. Local only. Never commit it. Leave `Status: draft` until the pull request has merged and every check on the merged head has passed.
 
 9. Mark each acceptance criterion from the brief done or not done.
 
 10. Apply `agents/_shared/stage-gates.md` before opening the pull request. List each open question for the slug with its response. If any question has no response, ask for one and stop. Do not open the pull request.
 
-11. If a pull request for this slug has already merged, do not push and do not open another one. Stop. Only after the latest local security review reports no issues, push the feature branch and open a ready-for-review pull request against `master`, as `agents/04_verify/CONTEXT.md` describes. BugBot is already configured for this repo and starts when the pull request is opened. Do not push or open that pull request earlier.
+11. If a pull request for this slug has already merged, do not push and do not open another one. Stop. Only after the latest local security review reports no issues, and no surfaced churn loop is waiting, push the feature branch and open a ready-for-review pull request against `master`, as `agents/04_verify/CONTEXT.md` describes. BugBot is already configured for this repo and starts when the pull request is opened. Do not push or open that pull request earlier.
 
 12. Follow the automate skill on that open pull request and use it to keep review moving. Fix a real BugBot issue, commit, push, and reply, or reply with the reason when the finding does not apply. Before each edit, apply the churn escape hatch in `agents/04_verify/CONTEXT.md`. When it trips, write the loop under `## Churn`, tell the human, and leave that loop alone. The automate skill still moves every other finding. Do not merge while a surfaced loop has no response. Stay until BugBot approves the current head and every check on that head has passed, then squash-merge with `gh pr merge --squash`. Follow the BugBot rules in `agents/04_verify/CONTEXT.md`. Set `Status: approved` on `verify-report.md` only after the pull request has merged and every check on the merged head has passed.
 
@@ -48,4 +48,4 @@ When it reports findings, fix them, commit those product fixes on the feature br
 - whether BugBot approved and the pull request merged
 - any churn loop, with the finding, the changes, and the edit that was refused
 
-Failures in the checks, or a security finding that cannot be fixed, return to `03_implement`, or to an earlier stage when the contract was wrong. Leave `Status: draft` and do not open the pull request.
+A surfaced churn loop waits. It does not return to `03_implement`. Failures in the checks, or a security finding that cannot be fixed and is not that loop, return to `03_implement`, or to an earlier stage when the contract was wrong. Leave `Status: draft` and do not open the pull request.
