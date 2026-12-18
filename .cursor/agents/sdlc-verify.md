@@ -36,7 +36,7 @@ When it reports findings, fix them, commit those product fixes on the feature br
 
 11. Only after the latest local security review reports no issues, push the feature branch and open a ready-for-review pull request against `master`, as `agents/04_verify/CONTEXT.md` describes. BugBot is already configured for this repo and starts when the pull request is opened. Do not push or open that pull request earlier.
 
-12. Stay on that pull request until BugBot approves the current head and every check on that head has passed, then squash-merge with `gh pr merge --squash`. Follow the BugBot rules in `agents/04_verify/CONTEXT.md`. Set `Status: approved` on `verify-report.md` only after the pull request has merged and every check on the merged head has passed.
+12. Follow the automate skill on that open pull request. Use it to fix BugBot findings: fix a real issue, commit, push, and reply, or reply with the reason when the finding does not apply. Stay there until BugBot approves the current head and every check on that head has passed, then squash-merge with `gh pr merge --squash`. Follow the BugBot rules in `agents/04_verify/CONTEXT.md`. Set `Status: approved` on `verify-report.md` only after the pull request has merged and every check on the merged head has passed.
 
 13. Return a gate summary:
 

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # sdlc-verify
 
-This skill activates the `sdlc-verify` subagent (`.cursor/agents/sdlc-verify.md`). That agent writes the verify report, opens the pull request after a clean security review, and squash-merges once BugBot approves.
+This skill activates the `sdlc-verify` subagent (`.cursor/agents/sdlc-verify.md`). That agent writes the verify report, opens the pull request after a clean security review, follows the automate skill on that pull request to fix BugBot findings, and squash-merges once BugBot approves and every check has passed.
 
 ## Where it runs
 

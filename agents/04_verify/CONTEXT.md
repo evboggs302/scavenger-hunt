@@ -68,11 +68,11 @@ Only after the latest local security review reports no issues, push the feature 
 
 ### Until BugBot approves, then merge
 
-Stay on that pull request until BugBot has approved the head that will merge.
+Stay on that pull request. Follow the automate skill on it, and use that skill to fix BugBot findings.
 
 - Read live pull request state on every pass (`gh pr view`, reviews, and checks). Prefer pull request and CI subscriptions when those tools are available. Do not merge because BugBot has not spoken yet.
 - BugBot has approved the current head when its latest review on that head reports no findings, does not request changes, and leaves no unresolved BugBot thread.
-- When BugBot reports a finding, fix the real issue, commit, push, and wait for BugBot to review the new head.
+- When BugBot reports a finding, the automate skill fixes the real issue, commits, pushes, replies on the thread, and waits for BugBot to review the new head. A finding that is already fixed or does not apply gets a reply with the reason, and the thread is resolved.
 - When checks fail, fix the failure, push, and wait for BugBot on that new head before merging.
 - When BugBot has approved the current head and every check on that head has passed, squash-merge with `gh pr merge --squash`.
 - Record the merge in `verify-report.md`. Set `Status: approved` only after the pull request has merged and every check on the merged head has passed.
@@ -115,7 +115,7 @@ Do **not** commit this file. Do **not** treat verify notes as product code.
 2. Run the local security review. Fix and re-review until the latest run reports no issues, committing those product fixes. Until that run is clean, do not push and do not open a pull request.
 3. Present the report (commands, security review, Twilio/Storybook notes, residual risk). A missing response on an open question stops the stage here. Do not push and do not open the pull request.
 4. Only after that latest local security review reports no issues, push and open the pull request. BugBot starts from that open pull request.
-5. Stay on the pull request until BugBot approves the current head and every check on that head has passed, then squash-merge it. Do not merge while a check is still running or failing.
+5. Follow the automate skill on that pull request and fix BugBot findings until BugBot approves the current head and every check on that head has passed, then squash-merge it. Do not merge while a check is still running or failing.
 6. After the pull request has merged, read the checks on the merged head. When every one has passed, set `Status: approved`. When one is still running, wait, and do not open another pull request. When one has failed, record that failure, leave `Status: draft`, and stop. A green check on an open pull request does not approve the report.
 
 Failures in the checks or a security finding that cannot be fixed return to `03_implement` (or earlier if the contract was wrong) and leave `Status: draft`. Do not open the pull request in that case.
