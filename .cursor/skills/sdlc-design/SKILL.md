@@ -34,6 +34,7 @@ Follow `.cursor/agents/sdlc-design.md` and `agents/_shared/mcp.md`. Do not launc
 Apply the Status section first. Launch exactly one `sdlc-design` subagent with the Task tool:
 
 - `subagent_type`: `sdlc-design`
+- `model`: `grok-4.7-high`
 - `run_in_background`: false
 - `description`: `SDLC design`
 - `prompt`: the user's full message, the workspace root absolute path, and this line: "You are already the sdlc-design agent. Do this stage yourself. Do not launch another subagent. Follow agents/\_shared/mcp.md and use the matching MCP when the work touches that system."

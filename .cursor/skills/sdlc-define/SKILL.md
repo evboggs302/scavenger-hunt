@@ -34,6 +34,7 @@ Follow `.cursor/agents/sdlc-define.md` and `agents/_shared/mcp.md`. Do not launc
 Apply the Status section first. Launch exactly one `sdlc-define` subagent with the Task tool:
 
 - `subagent_type`: `sdlc-define`
+- `model`: `grok-4.7-high`
 - `run_in_background`: false
 - `description`: `SDLC define`
 - `prompt`: the user's full message, the workspace root absolute path, and this line: "You are already the sdlc-define agent. Do this stage yourself. Do not launch another subagent. Follow agents/\_shared/mcp.md and use the matching MCP when the work touches that system."

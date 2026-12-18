@@ -47,7 +47,19 @@ If inbound SMS/MMS, signature verification, or `/twilio/sms` changes: follow `ag
 | `change-log.md` | Short bullet list of what landed (paths + behavior), `Status: draft` until the human approves, plus open questions with responses                              |
 | `deviations.md` | Only if implementation differs from contract — why. `Status: draft` until the human approves. When the file exists, it includes open questions with responses. |
 
-Do **not** commit stage `outputs/`. Do **not** put briefs or contracts into product trees.
+The coding pass leaves that product diff **uncommitted**. It still writes those draft output files so the review has a record.
+
+Do **not** commit stage `outputs/`. Do **not** put briefs or contracts into product trees. Do **not** commit on `master`.
+
+### On approval
+
+When the human says **proceed** or **approved**, and every open question already has a response (`agents/_shared/stage-gates.md`):
+
+1. Set `Status: approved` on `change-log.md`, and on `deviations.md` when that file exists.
+2. Commit the product changes on the feature branch. Include new untracked product files and files git already tracks. Leave out `agents/*/outputs/`, secrets, `.env` files, and anything unrelated in the working tree.
+3. Use a short commit message that says why, in the repo’s style. Do not create an empty commit. Do not push. Do not open a pull request.
+
+Then stop. Do not open `04_verify`.
 
 ## How it is checked
 
@@ -76,10 +88,10 @@ cd ../server && yarn test
 1. Finish smoke commands and write `change-log.md` (+ `deviations.md` if needed).
 2. Present the diff summary and `change-log.md` to the human.
 3. Walk the checklist.
-4. Confirm every open question for this slug has a response (`agents/_shared/stage-gates.md`), including questions already recorded on the brief, contract, and test plan. A missing response fails the gate. **proceed** or **approved** records `Status: approved` on `change-log.md`, and on `deviations.md` when that file exists, only after those responses are already written. That write does not open the next stage.
-5. **Stop.** Do not open `04_verify`. The human starts verify with `/sdlc-verify` only after the implement artifacts say `Status: approved`.
+4. Confirm every open question for this slug has a response (`agents/_shared/stage-gates.md`), including questions already recorded on the brief, contract, and test plan. A missing response fails the gate. **proceed** or **approved** records `Status: approved` on `change-log.md`, and on `deviations.md` when that file exists, only after those responses are already written. That same approval commits the product code, as under **On approval**. It does not push, and it does not open the next stage.
+5. **Stop.** Do not open `04_verify`. The human starts verify with `/sdlc-verify` only after the implement artifacts say `Status: approved` and the product commit exists.
 
-Pass → the implement artifacts are `Status: approved`, then the human starts `agents/04_verify/`. Fail → fix in this stage and leave `Status: draft`.
+Pass → the implement artifacts are `Status: approved` and the product changes are committed locally, then the human starts `agents/04_verify/`. Fail → fix in this stage and leave `Status: draft`. Do not commit a draft.
 
 ## Shared refs
 
