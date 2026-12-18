@@ -52,9 +52,10 @@ When the human says **proceed** or **approved**:
 3. Before approving it, every earlier required artifact for the slug must already be `Status: approved`, and every open question on those earlier artifacts must have a response. If an earlier artifact is missing, not `approved`, or has a question with no response, ask and stop. Leave `Status` unchanged. Do not approve a later stage ahead of an earlier one.
 4. If any open question on the current stage has no response, or a required `## Open questions` section is missing, ask for the response and stop. Leave `Status` unchanged.
 5. Set the line `Status: approved` on each required artifact of that stage. When the `Status:` line is missing, add it at the top, directly under `Slug:` when that line exists.
-6. Stop. Do not open the next stage unless this same message also invokes that stage. Starting it still requires every earlier artifact to say `Status: approved` after this write.
+6. When that stage is `03_implement`, commit the product changes on the feature branch after the status write. Leave out `agents/*/outputs/`, secrets, `.env` files, and unrelated working-tree files. Do not commit on `master`. Do not push. Do not create an empty commit. A draft implement stage is not committed.
+7. Stop. Do not open the next stage unless this same message also invokes that stage. Starting it still requires every earlier artifact to say `Status: approved` after this write. Implement approval does not open `04_verify`.
 
-New artifacts are written with `Status: draft`. `Status: approved` is written only in this step, and only on artifacts that already existed when the human said **proceed** or **approved**. A word in the message that creates a file does not approve that new file. A **proceed** or **approved** that leaves a question unanswered does not approve the stage.
+New artifacts are written with `Status: draft`. `Status: approved` is written only in this step, and only on artifacts that already existed when the human said **proceed** or **approved**, except `verify-report.md`. The verify stage sets that report to `Status: approved` only after BugBot has approved the pull request head and the pull request has been squash-merged. A word in the message that creates a file does not approve that new file. A **proceed** or **approved** that leaves a question unanswered does not approve the stage. A **proceed** or **approved** on a draft `verify-report.md` continues the unfinished path in order: local security review first, then the pull request, then BugBot. It does not push or open the pull request until the latest local security review reports no issues. It does not merge early and it does not skip BugBot.
 
 A revision of an earlier stage sets that stage and every later existing required artifact back to `Status: draft`.
 
@@ -78,7 +79,7 @@ When one message both says **proceed** or **approved** and invokes the next stag
 
 ## When to check
 
-- Finishing a stage: check that stage’s required artifacts. Present each question with its response in the gate summary. A missing section, a question with no `Response:` line, or an empty `Response:` fails the checklist. Ask for the response and wait. **proceed** or **approved** records `Status: approved` only after those responses are already written, and does not open the next stage.
+- Finishing a stage: check that stage’s required artifacts. Present each question with its response in the gate summary. A missing section, a question with no `Response:` line, or an empty `Response:` fails the checklist. Ask for the response and wait. **proceed** or **approved** records `Status: approved` only after those responses are already written, and does not open the next stage. Implement approval also commits the product code and does not push. Verify records `Status: approved` on `verify-report.md` only after the BugBot squash-merge described above.
 - Opening the next stage: every earlier stage’s required artifacts must be `Status: approved`. A missing section or a question without a response keeps the work in the earlier stage. Ask for the response, then stop.
 
 The next stage may start while a recorded response is still uncertain. That response already shows the question was read.

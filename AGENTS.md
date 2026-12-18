@@ -31,17 +31,17 @@ Prod: UI + Storybook on Render. Local setup: root `README.md`.
 
 ## Where to go for a given task
 
-| Task                                        | Start here                                        |
-| ------------------------------------------- | ------------------------------------------------- |
-| New feature or bug                          | `agents/01_define/` then advance stages in order  |
-| API / schema / UI contract only             | `agents/02_design/` (requires `01_define` brief)  |
-| Implementation + tests                      | `agents/03_implement/`                            |
-| Lint, types, Storybook, Twilio checks       | `agents/04_verify/`                               |
-| Conventions (TS, GQL, Twilio, test, deploy) | `agents/_shared/` — never copy into stage folders |
-| Stripe, Mantine, browser, CircleCI, Mongo   | `agents/_shared/mcp.md`                           |
-| “What is this file?”                        | `agents/_shared/code-map.md`                      |
-| Human orientation check                     | `agents/walk-test.md`                             |
-| Status of a workstream slug                 | `/sdlc-status` (`yarn sdlc-status`)               |
+| Task                                         | Start here                                        |
+| -------------------------------------------- | ------------------------------------------------- |
+| New feature or bug                           | `agents/01_define/` then advance stages in order  |
+| API / schema / UI contract only              | `agents/02_design/` (requires `01_define` brief)  |
+| Implementation + tests                       | `agents/03_implement/`                            |
+| Verify, security review, pull request, merge | `agents/04_verify/`                               |
+| Conventions (TS, GQL, Twilio, test, deploy)  | `agents/_shared/` — never copy into stage folders |
+| Stripe, Mantine, browser, CircleCI, Mongo    | `agents/_shared/mcp.md`                           |
+| “What is this file?”                         | `agents/_shared/code-map.md`                      |
+| Human orientation check                      | `agents/walk-test.md`                             |
+| Status of a workstream slug                  | `/sdlc-status` (`yarn sdlc-status`)               |
 
 ## How to use the stages
 

@@ -49,9 +49,36 @@ Follow `agents/_shared/mcp.md`: `playwright` to click through the changed flow, 
 
 Read the local `scavenger` database with the `mongodb` server (`agents/_shared/mcp.md`). It is read-only and local.
 
+### Security review
+
+Run the review-security skill on the branch changes. Launch one `security-review` subagent. Do not compute the diff for it. Use `Diff: branch changes` against `master`.
+
+When it reports findings, fix them in the product code, commit those fixes on the feature branch, and run the review again. Repeat until the latest run reports no issues. That clean local review is the security approval.
+
+Do not push the branch, and do not open a pull request, until that latest local security review reports no issues. A push publishes the branch. Leave stage `outputs/` uncommitted. Do not commit secrets or unrelated files. Do not commit on `master`.
+
+### Open the pull request
+
+Only after the latest local security review reports no issues, push the feature branch and open a pull request against `master`.
+
+- Use `gh pr create`. Follow `.github/PULL_REQUEST_TEMPLATE.md`: one short bullet per real change or risk under About and Concerns. `- None` when nothing is a concern.
+- Open it ready for review. BugBot is already configured in `.cursor/config/bugbot.yaml` (`drafts: false`, `frequency: everyPush`), so opening the pull request starts it, and each later push starts it again.
+- If a pull request for the branch is already open, use that one. Do not open a second.
+- Record the pull request URL in `verify-report.md`.
+
+### Until BugBot approves, then merge
+
+Stay on that pull request until BugBot has approved the head that will merge.
+
+- Read live pull request state on every pass (`gh pr view`, reviews, and checks). Prefer pull request and CI subscriptions when those tools are available. Do not merge because BugBot has not spoken yet.
+- BugBot has approved the current head when its latest review on that head reports no findings, does not request changes, and leaves no unresolved BugBot thread.
+- When BugBot reports a finding, fix the real issue, commit, push, and wait for BugBot to review the new head.
+- When checks fail, fix the failure, push, and wait for BugBot on that new head before merging.
+- When BugBot has approved the current head and GitHub reports the pull request mergeable, squash-merge with `gh pr merge --squash`.
+- Record the merge in `verify-report.md`, then set `Status: approved`.
+
 ### Before merge / deploy notes
 
-- PR body from `.github/pull_request_template.md` (slim About / Concerns)
 - CircleCI PR jobs: client/server `tsc-check`, UI unit tests. Read job status and logs with the `circleci` server (`agents/_shared/mcp.md`)
 - Deploy is `master`-only via Render webhooks — see `deploy.md`
 
@@ -59,9 +86,9 @@ Read the local `scavenger` database with the `mongodb` server (`agents/_shared/m
 
 Write under `agents/04_verify/outputs/<slug>/` (gitignored, local only — create the folder if needed, matching the `<slug>` from `03_implement`):
 
-| File               | Purpose                                                                                                                                 |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `verify-report.md` | Commands run, pass/fail, Storybook/Twilio notes, residual risk, `Status: draft` until the human approves, open questions with responses |
+| File               | Purpose                                                                                                                                                                             |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verify-report.md` | Commands run, pass/fail, security review, pull request URL, BugBot and merge notes, residual risk, `Status: draft` until the pull request has merged, open questions with responses |
 
 Do **not** commit this file. Do **not** treat verify notes as product code.
 
@@ -75,19 +102,25 @@ Do **not** commit this file. Do **not** treat verify notes as product code.
 - [ ] Playwright / Chrome DevTools MCP notes present if a running UI was exercised (`agents/_shared/mcp.md`)
 - [ ] CircleCI MCP notes present when PR job status or logs were needed
 - [ ] Twilio local / fixture notes present if messaging/webhook changed
+- [ ] Security review re-run until it reports no issues, and those fixes are committed
+- [ ] Pull request is open (not a draft) and its URL is in the report
+- [ ] BugBot has approved the merged head
 - [ ] Concerns captured for the PR template
 - [ ] No stage `outputs/` or hand-edited generated files in the git diff
 - [ ] Every open question for this slug has a response (`agents/_shared/stage-gates.md`). A response shows the question was read and not ignored. Brief, design, and implement questions already have responses.
 
 ### Gate (hard stop)
 
-1. Write `verify-report.md`.
-2. Present it to the human (commands, Twilio/Storybook notes, residual risk).
-3. Walk the checklist.
-4. Confirm every open question for this slug has a response (`agents/_shared/stage-gates.md`), including questions already recorded on the brief, contract, test plan, and change log. A missing response fails the gate. **proceed** or **approved** records `Status: approved` on `verify-report.md` only after those responses are already written.
-5. **Stop.** Do not claim “ready to merge” until the human says **proceed** or **approved** and `verify-report.md` says `Status: approved`. Failures return to `03_implement` (or earlier if the contract was wrong).
+1. Write `verify-report.md` with `Status: draft`.
+2. Run the local security review. Fix and re-review until the latest run reports no issues, committing those product fixes. Until that run is clean, do not push and do not open a pull request.
+3. Present the report (commands, security review, Twilio/Storybook notes, residual risk). A missing response on an open question stops the stage here. Do not push and do not open the pull request.
+4. Only after that latest local security review reports no issues, push and open the pull request. BugBot starts from that open pull request.
+5. Stay on the pull request until BugBot approves the current head, then squash-merge it.
+6. Set `Status: approved` on `verify-report.md` only after that merge. This approval is the merged pull request, not a separate **proceed**.
 
-Pass → `verify-report.md` is `Status: approved`, then the change is ready for PR review / merge. Fail → return to `03_implement` (or earlier if the contract was wrong) and leave `Status: draft`.
+Failures in the checks or a security finding that cannot be fixed return to `03_implement` (or earlier if the contract was wrong) and leave `Status: draft`. Do not open the pull request in that case.
+
+Pass → the pull request is merged and `verify-report.md` is `Status: approved`.
 
 ## Shared refs
 

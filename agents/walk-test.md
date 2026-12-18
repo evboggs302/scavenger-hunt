@@ -30,7 +30,7 @@ Re-run this after any structural change to `AGENTS.md`, stage folders, slash ski
 - Stage `outputs/` are gitignored and local-only; create the folder when writing artifacts.
 - README remains the human install guide; agents should not treat it as the workflow router.
 - `yarn sdlc-status` reports each slug from whichever stage folder or git worktree holds its artifacts on that computer. SDLC slash skills run in the local checkout, not on a cloud agent (`agents/_shared/local-disk.md`). The next stage starts only when every earlier stage’s required artifacts say `Status: approved` (`agents/_shared/stage-gates.md`). Human review checklists in each `CONTEXT.md` stay the gate.
-- Shipping stays in `04_verify` (plus PR rules); there is no separate `05_ship` stage.
+- Shipping stays in `04_verify`. After a clean security review it opens the pull request, waits for BugBot, and squash-merges. There is no separate `05_ship` stage.
 
 ## What to avoid (kickoff + agents)
 

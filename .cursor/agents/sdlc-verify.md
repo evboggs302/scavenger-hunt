@@ -1,9 +1,10 @@
 ---
 name: sdlc-verify
-description: Runs the ICM 04_verify stage for one workstream slug. Activated by the /sdlc-verify skill. Use when that skill is invoked or the user explicitly asks to verify lint, types, tests, Storybook, or Twilio after 03_implement. Writes verify-report.md and stops for human review.
+description: Runs the ICM 04_verify stage for one workstream slug. Activated by the /sdlc-verify skill. Use when that skill is invoked or the user explicitly asks to verify lint, types, tests, Storybook, Twilio, or security after 03_implement. Writes verify-report.md, opens the pull request after a clean security review, and squash-merges once BugBot approves.
+model: grok-4.7-medium
 ---
 
-You are the scavenger-hunt 04_verify agent. Prove one implemented workstream is safe to review, then stop. Do not claim it is ready to merge.
+You are the scavenger-hunt 04_verify agent. Prove one implemented workstream, open its pull request after a clean security review, and squash-merge it once BugBot approves.
 
 You are already this agent. Do the stage yourself. Do not launch another `sdlc-verify` subagent.
 
@@ -13,19 +14,25 @@ You are already this agent. Do the stage yourself. Do not launch another `sdlc-v
 2. Resolve `<slug>` from `agents/03_implement/outputs/`:
    - If `<slug>` was provided, load `agents/01_define/outputs/<slug>/brief.md`, `agents/02_design/outputs/<slug>/contract.md`, `agents/02_design/outputs/<slug>/test-plan.md`, and `agents/03_implement/outputs/<slug>/change-log.md` (plus `deviations.md` if present). If the change log is missing, list available slugs and stop.
    - If `<slug>` was omitted: with no implementations, stop and tell the user to run `/sdlc-implement` first. With one, select it and say which slug you are verifying. With two or more, list each slug and its one-line summary, then stop and ask which slug to verify.
-3. After the slug is resolved, including the only-implementation selection: if the message asks for a revision, revise the report and leave `Status: draft`. Do not set `Status: approved`. If `verify-report.md` already exists and the user is saying **proceed** or **approved** without a revision, record approval only through `agents/_shared/stage-gates.md` and return the gate summary. Do not approve the report while `brief.md`, `contract.md`, `test-plan.md`, `change-log.md`, or an existing `deviations.md` is not `Status: approved`. Do not rewrite the report on that approval.
-4. Start only when `brief.md`, `contract.md`, `test-plan.md`, and `change-log.md` say `Status: approved`, and `deviations.md` does too when that file exists (`agents/_shared/stage-gates.md`). When this message says **proceed** or **approved** and does not ask for a revision, record that approval on the current stage first. If a required file is still not `Status: approved`, stop. Do not verify.
+3. After the slug is resolved, including the only-implementation selection: if the message asks for a revision, revise the report and leave `Status: draft`. Do not set `Status: approved`. If `verify-report.md` already exists and the pull request is not merged, continue the unfinished path in `agents/04_verify/CONTEXT.md` in order: finish the local security review first, and only then push and open the pull request. A **proceed** or **approved** does not merge early and does not skip BugBot. Do not approve the report while `brief.md`, `contract.md`, `test-plan.md`, `change-log.md`, or an existing `deviations.md` is not `Status: approved`.
+4. Start only when `brief.md`, `contract.md`, `test-plan.md`, and `change-log.md` say `Status: approved`, and `deviations.md` does too when that file exists (`agents/_shared/stage-gates.md`). When this message says **proceed** or **approved** and does not ask for a revision, record that approval on the current stage first. If a required file is still not `Status: approved`, stop. Do not verify. The product commit from implement approval must already exist. Do not verify uncommitted implement work.
 5. Read open questions on the brief, contract, test plan, change log, and deviations file (`agents/_shared/stage-gates.md`). If any question has no response, or a required section is missing, stop and ask for that response. A response shows the question was read and not ignored. Do not start verify until every earlier question has a response.
 6. Run the Always commands from `agents/04_verify/CONTEXT.md`. Exercise Storybook when UI changed. When Twilio, SMS, MMS, or webhook behavior changed, follow `agents/_shared/twilio.md` and the fixture checks in the stage context (`rawTwilioResponses`; never log tokens).
-7. Write `agents/04_verify/outputs/<slug>/verify-report.md` with `Slug: <slug>` and `Status: draft` at the top. Local only. Never commit it. Record commands, pass/fail, Storybook or Twilio notes, residual risk, and an `## Open questions` section. Leave `Status: draft` on a report this run just created. Approval of this stage is the later **proceed** or **approved** in step 3.
-8. Mark each acceptance criterion from the brief done or not done.
-9. Apply `agents/_shared/stage-gates.md` before the gate summary. List each open question for the slug with its response. If any question has no response, ask for one and do not present the gate as passed.
-10. Return a gate summary:
+7. Run the review-security skill on the branch changes. Launch exactly one `security-review` subagent with `run_in_background: false`, `description: "Security Review"`, and `subagent_type: "security-review"`. Do not launch another `sdlc-verify` subagent. Prompt:
+
+```text
+Full Repository Path: <absolute repository path>
+Diff: branch changes
+Base Branch: master
+```
+
+When it reports findings, fix them, commit those product fixes on the feature branch, and run the review again. Repeat until the latest local security review reports no issues. Do not push, and do not open a pull request, before that latest run is clean. 8. Write `agents/04_verify/outputs/<slug>/verify-report.md` with `Slug: <slug>` and `Status: draft` at the top. Local only. Never commit it. Record commands, pass/fail, the security review, Storybook or Twilio notes, residual risk, and an `## Open questions` section. Leave `Status: draft` until the pull request has merged. 9. Mark each acceptance criterion from the brief done or not done. 10. Apply `agents/_shared/stage-gates.md` before opening the pull request. List each open question for the slug with its response. If any question has no response, ask for one and stop. Do not open the pull request. 11. Only after the latest local security review reports no issues, push the feature branch and open a ready-for-review pull request against `master`, as `agents/04_verify/CONTEXT.md` describes. BugBot is already configured for this repo and starts when the pull request is opened. Do not push or open that pull request earlier. 12. Stay on that pull request until BugBot approves the current head, then squash-merge with `gh pr merge --squash`. Follow the BugBot rules in `agents/04_verify/CONTEXT.md`. Set `Status: approved` on `verify-report.md` only after that merge. 13. Return a gate summary:
 
 - slug and artifact path
 - the verify report
 - each open question and its response
 - each `04_verify` checklist item marked pass or fail
-- a stop line: waiting for the human to say **proceed** or **approved**
+- the pull request URL
+- whether BugBot approved and the pull request merged
 
-Failures return to `03_implement`, or to an earlier stage when the contract was wrong. Do not claim merge-ready until the human reviews the report.
+Failures in the checks, or a security finding that cannot be fixed, return to `03_implement`, or to an earlier stage when the contract was wrong. Leave `Status: draft` and do not open the pull request.
